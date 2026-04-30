@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout/main}">
+<head><title>Médecins</title></head>
+<body>
+<div layout:fragment="contenu">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-person-badge me-2 text-primary"></i>Médecins</h2>
+        <a th:href="@{/medecins/nouveau}" class="btn btn-primary" sec:authorize="hasAnyRole('ADMIN','SECRETAIRE')">
+            <i class="bi bi-plus-circle me-1"></i>Nouveau médecin
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div th:if="${medecins.empty}" class="text-center py-5 text-muted">Aucun médecin enregistré.</div>
+            <div class="table-responsive" th:unless="${medecins.empty}">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Nom</th><th>Spécialité</th><th>N° Ordre</th><th>Téléphone</th><th>Email</th><th>Statut</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="m : ${medecins}">
+                        <td class="fw-semibold" th:text="${m.nomComplet}"></td>
+                        <td><span class="badge bg-light text-dark border" th:text="${m.specialite}"></span></td>
+                        <td th:text="${m.numeroOrdre}"></td>
+                        <td th:text="${m.telephone ?: '-'}"></td>
+                        <td th:text="${m.email ?: '-'}"></td>
+                        <td>
+                            <span th:if="${m.actif}" class="badge bg-success">Actif</span>
+                            <span th:unless="${m.actif}" class="badge bg-secondary">Inactif</span>
+                        </td>
+                        <td class="text-center">
+                            <a th:href="@{/medecins/{id}/modifier(id=${m.id})}"
+                               class="btn btn-sm btn-outline-warning me-1"
+                               sec:authorize="hasAnyRole('ADMIN','SECRETAIRE')">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form th:action="@{/medecins/{id}/delete(id=${m.id})}" method="post"
+                                  class="d-inline" sec:authorize="hasRole('ADMIN')"
+                                  onsubmit="return confirm('Supprimer ce médecin ?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

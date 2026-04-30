@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head><title>Rendez-vous</title></head>
+<body>
+<div layout:fragment="contenu">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-calendar-check me-2 text-primary"></i>Rendez-vous</h2>
+        <a th:href="@{/rendez-vous/nouveau}" class="btn btn-primary">
+            <i class="bi bi-calendar-plus me-1"></i>Nouveau RDV
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div th:if="${rdvList.empty}" class="text-center py-5 text-muted">
+                <i class="bi bi-calendar-x fs-1 d-block mb-3"></i>Aucun rendez-vous.
+            </div>
+            <div class="table-responsive" th:unless="${rdvList.empty}">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Date &amp; Heure</th><th>Patient</th><th>Médecin</th>
+                        <th>Motif</th><th>Durée</th><th>Statut</th><th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="rdv : ${rdvList}">
+                        <td class="fw-semibold" th:text="${#temporals.format(rdv.dateHeure, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td>
+                            <a th:href="@{/patients/{id}/fiche(id=${rdv.patient.id})}" class="text-decoration-none"
+                               th:text="${rdv.patient.prenom + ' ' + rdv.patient.nom}"></a>
+                        </td>
+                        <td th:text="${rdv.medecin.nomComplet}"></td>
+                        <td th:text="${rdv.motif ?: '-'}"></td>
+                        <td th:text="${rdv.dureeMinutes + ' min'}"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${rdv.statut.name() == 'PLANIFIE' ? 'bg-warning text-dark' :
+                                                   rdv.statut.name() == 'CONFIRME'  ? 'bg-primary' :
+                                                   rdv.statut.name() == 'ANNULE'    ? 'bg-danger'  : 'bg-success'}"
+                                  th:text="${rdv.statut}"></span>
+                        </td>
+                        <td class="text-center">
+                            <a th:href="@{/rendez-vous/{id}/modifier(id=${rdv.id})}"
+                               th:if="${rdv.statut.name() != 'ANNULE' and rdv.statut.name() != 'TERMINE'}"
+                               class="btn btn-sm btn-outline-warning me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form th:action="@{/rendez-vous/{id}/terminer(id=${rdv.id})}" method="post"
+                                  class="d-inline"
+                                  th:if="${rdv.statut.name() == 'PLANIFIE' or rdv.statut.name() == 'CONFIRME'}">
+                                <button type="submit" class="btn btn-sm btn-outline-success me-1"
+                                        title="Marquer terminé">
+                                    <i class="bi bi-check-circle"></i>
+                                </button>
+                            </form>
+                            <form th:action="@{/rendez-vous/{id}/annuler(id=${rdv.id})}" method="post"
+                                  class="d-inline"
+                                  th:if="${rdv.statut.name() == 'PLANIFIE' or rdv.statut.name() == 'CONFIRME'}"
+                                  onsubmit="return confirm('Annuler ce rendez-vous ?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Annuler">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                            </form>
+                            <a th:if="${rdv.statut.name() == 'TERMINE' and rdv.ordonnance == null}"
+                               th:href="@{/ordonnances/creer/{rdvId}(rdvId=${rdv.id})}"
+                               class="btn btn-sm btn-outline-info ms-1" title="Créer ordonnance">
+                                <i class="bi bi-file-medical"></i>
+                            </a>
+                            <a th:if="${rdv.ordonnance != null}"
+                               th:href="@{/ordonnances/{id}(id=${rdv.ordonnance.id})}"
+                               class="btn btn-sm btn-outline-info ms-1" title="Voir ordonnance">
+                                <i class="bi bi-file-medical-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

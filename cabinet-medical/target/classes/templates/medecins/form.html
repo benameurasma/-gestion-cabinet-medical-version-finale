@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head><title th:text="${titre}">Médecin</title></head>
+<body>
+<div layout:fragment="contenu">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0"><i class="bi bi-person-badge me-2 text-primary"></i>
+                        <span th:text="${titre}"></span></h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/medecins/sauvegarder}" th:object="${medecinForm}" method="post">
+                        <input type="hidden" th:field="*{id}"/>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nom <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" th:field="*{nom}"
+                                       th:classappend="${#fields.hasErrors('nom')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{nom}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Prénom <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" th:field="*{prenom}"
+                                       th:classappend="${#fields.hasErrors('prenom')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{prenom}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Spécialité <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" th:field="*{specialite}"
+                                       th:classappend="${#fields.hasErrors('specialite')} ? 'is-invalid'"
+                                       list="specialites"/>
+                                <datalist id="specialites">
+                                    <option value="Médecine Générale"/>
+                                    <option value="Cardiologie"/>
+                                    <option value="Pédiatrie"/>
+                                    <option value="Dermatologie"/>
+                                    <option value="Ophtalmologie"/>
+                                    <option value="Gynécologie"/>
+                                    <option value="Neurologie"/>
+                                    <option value="Orthopédie"/>
+                                </datalist>
+                                <div class="invalid-feedback" th:errors="*{specialite}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">N° Ordre <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" th:field="*{numeroOrdre}"
+                                       th:classappend="${#fields.hasErrors('numeroOrdre')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{numeroOrdre}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Téléphone</label>
+                                <input type="tel" class="form-control" th:field="*{telephone}"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email</label>
+                                <input type="email" class="form-control" th:field="*{email}"
+                                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{email}"></div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" th:field="*{actif}" id="actif"/>
+                                    <label class="form-check-label" for="actif">Médecin actif</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i>Enregistrer
+                            </button>
+                            <a th:href="@{/medecins}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

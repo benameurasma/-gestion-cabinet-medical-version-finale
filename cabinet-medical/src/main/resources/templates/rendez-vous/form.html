@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head><title th:text="${titre}">Rendez-vous</title></head>
+<body>
+<div layout:fragment="contenu">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0"><i class="bi bi-calendar-event me-2 text-primary"></i>
+                        <span th:text="${titre}"></span></h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/rendez-vous/sauvegarder}" th:object="${rdvForm}" method="post">
+                        <input type="hidden" th:field="*{id}"/>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Patient <span class="text-danger">*</span></label>
+                                <select class="form-select" th:field="*{patientId}"
+                                        th:classappend="${#fields.hasErrors('patientId')} ? 'is-invalid'">
+                                    <option value="">-- Sélectionner --</option>
+                                    <option th:each="p : ${patients}"
+                                            th:value="${p.id}"
+                                            th:text="${p.prenom + ' ' + p.nom + ' (' + p.cin + ')'}"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{patientId}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Médecin <span class="text-danger">*</span></label>
+                                <select class="form-select" th:field="*{medecinId}"
+                                        th:classappend="${#fields.hasErrors('medecinId')} ? 'is-invalid'">
+                                    <option value="">-- Sélectionner --</option>
+                                    <option th:each="m : ${medecins}"
+                                            th:value="${m.id}"
+                                            th:text="${m.nomComplet + ' — ' + m.specialite}"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{medecinId}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Date &amp; Heure <span class="text-danger">*</span></label>
+                                <input type="datetime-local" class="form-control" th:field="*{dateHeure}"
+                                       th:classappend="${#fields.hasErrors('dateHeure')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{dateHeure}"></div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">Durée (min)</label>
+                                <input type="number" class="form-control" th:field="*{dureeMinutes}"
+                                       min="5" max="240" step="5"/>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">Statut</label>
+                                <select class="form-select" th:field="*{statut}">
+                                    <option th:each="s : ${statuts}"
+                                            th:value="${s}"
+                                            th:text="${s}"></option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Motif de la consultation</label>
+                                <input type="text" class="form-control" th:field="*{motif}"
+                                       placeholder="Ex: Douleur thoracique, suivi diabète..."/>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mt-3 small">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Le système vérifiera automatiquement qu'il n'y a pas de chevauchement de rendez-vous pour le médecin sélectionné.
+                        </div>
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i>Enregistrer
+                            </button>
+                            <a th:href="@{/rendez-vous}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

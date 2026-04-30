@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head><title>Créer une Ordonnance</title></head>
+<body>
+<div layout:fragment="contenu">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+
+            <!-- Infos du RDV lié -->
+            <div class="alert alert-info mb-3" th:if="${rdv}">
+                <i class="bi bi-info-circle me-2"></i>
+                Consultation du <strong th:text="${#temporals.format(rdv.dateHeure, 'dd/MM/yyyy HH:mm')}"></strong>
+                — Patient : <strong th:text="${rdv.patient.prenom + ' ' + rdv.patient.nom}"></strong>
+                — Médecin : <strong th:text="${rdv.medecin.nomComplet}"></strong>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0"><i class="bi bi-file-medical-fill me-2 text-success"></i>Nouvelle Ordonnance</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/ordonnances/sauvegarder}" th:object="${ordonnanceForm}" method="post">
+                        <input type="hidden" th:field="*{rendezVousId}"/>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Date d'émission <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" th:field="*{dateEmission}"
+                                       th:classappend="${#fields.hasErrors('dateEmission')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{dateEmission}"></div>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label fw-semibold">Observations générales</label>
+                                <textarea class="form-control" th:field="*{observations}" rows="2"
+                                          placeholder="Repos, régime alimentaire, recommandations..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Lignes de médicaments -->
+                        <h6 class="mb-3"><i class="bi bi-capsule me-2 text-primary"></i>Médicaments prescrits</h6>
+                        <div id="lignes-container">
+                            <div class="ligne-medicament border rounded p-3 mb-2 bg-light"
+                                 th:each="ligne, iter : *{medicaments}">
+                                <div class="row g-2 align-items-end">
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-semibold">Médicament <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm"
+                                               th:field="*{medicaments[__${iter.index}__].nomMedicament}"
+                                               placeholder="Ex: Paracétamol 500mg"
+                                               th:classappend="${#fields.hasErrors('medicaments[__${iter.index}__].nomMedicament')} ? 'is-invalid'"/>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-semibold">Posologie <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm"
+                                               th:field="*{medicaments[__${iter.index}__].posologie}"
+                                               placeholder="Ex: 1 comprimé 3x/jour"
+                                               th:classappend="${#fields.hasErrors('medicaments[__${iter.index}__].posologie')} ? 'is-invalid'"/>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-semibold">Durée</label>
+                                        <input type="text" class="form-control form-control-sm"
+                                               th:field="*{medicaments[__${iter.index}__].duree}"
+                                               placeholder="Ex: 7 jours"/>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-supprimer-ligne"
+                                                th:if="${iter.index > 0}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-ajouter-ligne" class="btn btn-outline-primary btn-sm mt-2">
+                            <i class="bi bi-plus-circle me-1"></i>Ajouter un médicament
+                        </button>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save me-1"></i>Enregistrer l'ordonnance
+                            </button>
+                            <a th:href="@{/rendez-vous}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
