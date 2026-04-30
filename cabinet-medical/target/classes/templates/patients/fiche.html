@@ -123,7 +123,7 @@
                     <div>
                         <span class="fw-semibold">Ordonnance du </span>
                         <span th:text="${#temporals.format(ord.dateEmission, 'dd/MM/yyyy')}"></span>
-                        <span class="text-muted ms-2" th:text="${'— ' + ord.medecin.nomComplet}"
+                        <span class="text-muted ms-2" th:text="${'— ' + ord.rendezVous.medecin.nomComplet}"
                               th:if="${ord.rendezVous?.medecin != null}"></span>
                         <br/><small class="text-muted" th:text="${ord.medicaments.size() + ' médicament(s)'}"></small>
                     </div>
