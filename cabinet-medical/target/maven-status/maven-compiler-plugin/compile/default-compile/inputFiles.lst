@@ -2,6 +2,7 @@
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/config/SecurityConfig.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/entity/RendezVous.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/service/MedecinService.java
+/var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/repository/RoleRepository.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/entity/Utilisateur.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/dto/PatientForm.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/entity/Patient.java
@@ -18,10 +19,12 @@
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/controller/DashboardController.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/service/OrdonnanceService.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/service/DashboardService.java
+/var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/service/InscriptionService.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/entity/LigneMedicament.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/dto/RendezVousForm.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/entity/StatutRdv.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/controller/PatientController.java
+/var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/dto/InscriptionForm.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/dto/LigneMedicamentForm.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/controller/AuthController.java
 /var/www/projects/cabinet-app/cabinet-medical/src/main/java/com/fst/cabinet/repository/UtilisateurRepository.java
