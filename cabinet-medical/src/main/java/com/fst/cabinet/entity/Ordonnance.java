@@ -26,7 +26,6 @@ public class Ordonnance {
     private String observations;
 
     @OneToMany(mappedBy = "ordonnance", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
     private List<LigneMedicament> medicaments = new ArrayList<>();
 }
 

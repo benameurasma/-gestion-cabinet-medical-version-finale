@@ -11,7 +11,8 @@ import java.util.List;
 
 public interface RendezVousRepository extends JpaRepository<RendezVous, Long> {
 
-    List<RendezVous> findByPatientIdOrderByDateHeureDesc(Long patientId);
+    @Query("SELECT r FROM RendezVous r JOIN FETCH r.medecin LEFT JOIN FETCH r.ordonnance WHERE r.patient.id = :patientId ORDER BY r.dateHeure DESC")
+    List<RendezVous> findByPatientIdOrderByDateHeureDesc(@Param("patientId") Long patientId);
 
     List<RendezVous> findByMedecinOrderByDateHeure(Medecin medecin);
 
