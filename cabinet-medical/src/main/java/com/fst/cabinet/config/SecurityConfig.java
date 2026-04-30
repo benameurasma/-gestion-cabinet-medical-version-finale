@@ -40,8 +40,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Ressources statiques accessibles à tous
                 .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
-                // Page de login accessible à tous
-                .requestMatchers("/login").permitAll()
+                // Page de login et inscription accessibles à tous
+                .requestMatchers("/login", "/inscription").permitAll()
                 // Suppression réservée à l'ADMIN
                 .requestMatchers("/patients/*/delete", "/medecins/*/delete").hasRole("ADMIN")
                 // Ordonnances réservées aux médecins

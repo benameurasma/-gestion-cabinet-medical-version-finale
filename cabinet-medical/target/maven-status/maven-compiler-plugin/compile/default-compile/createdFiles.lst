@@ -7,7 +7,9 @@ com/fst/cabinet/entity/Ordonnance$OrdonnanceBuilder.class
 com/fst/cabinet/entity/Utilisateur$UtilisateurBuilder.class
 com/fst/cabinet/repository/UtilisateurRepository.class
 com/fst/cabinet/repository/PatientRepository.class
+com/fst/cabinet/repository/RoleRepository.class
 com/fst/cabinet/entity/Medecin$MedecinBuilder.class
+com/fst/cabinet/dto/InscriptionForm$InscriptionFormBuilder.class
 com/fst/cabinet/dto/MedecinForm.class
 com/fst/cabinet/entity/Patient.class
 com/fst/cabinet/service/DashboardService.class
@@ -27,6 +29,7 @@ com/fst/cabinet/controller/PatientController.class
 com/fst/cabinet/repository/RendezVousRepository.class
 com/fst/cabinet/controller/AuthController.class
 com/fst/cabinet/repository/MedecinRepository.class
+com/fst/cabinet/service/InscriptionService.class
 com/fst/cabinet/dto/DashboardDto$DashboardDtoBuilder.class
 com/fst/cabinet/entity/Role$RoleBuilder.class
 com/fst/cabinet/dto/LigneMedicamentForm.class
@@ -41,6 +44,7 @@ com/fst/cabinet/service/PatientService.class
 com/fst/cabinet/dto/RendezVousForm.class
 com/fst/cabinet/service/MedecinService.class
 com/fst/cabinet/entity/LigneMedicament.class
+com/fst/cabinet/dto/InscriptionForm.class
 com/fst/cabinet/controller/DashboardController.class
 com/fst/cabinet/service/RendezVousService.class
 com/fst/cabinet/entity/StatutRdv.class
